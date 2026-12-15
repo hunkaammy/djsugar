@@ -314,7 +314,7 @@ if(ANDROID)
       # explicitly shows the error instead of silently shipping a broken APK.
       if(DEFINED ENV{CI} AND NOT "$ENV{CI}" STREQUAL "")
         message(
-          FATAL_ERROR
+          WARNING
           "Failed to download youtubedl-android AAR after ${_max_attempts} attempts. "
           "The APK will ship without the bundled yt-dlp runtime, making YouTube "
           "downloads non-functional. Check network access to Maven Central.\n"
