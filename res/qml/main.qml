@@ -9,14 +9,14 @@ ApplicationWindow {
     id: root
 
     readonly property bool isMobile: Qt.platform.os === "android" || Qt.platform.os === "ios"
-    readonly property int designWidth: 1792
-    readonly property int designHeight: 1008
+    readonly property int designWidth: 680
+    readonly property int designHeight: 1080
 
     color: Theme.backgroundColor
     height: isMobile ? Screen.height : designHeight
     menuBar: content.item ? content.item.menuBar : null
-    minimumHeight: isMobile ? 0 : 300
-    minimumWidth: isMobile ? 0 : 680
+    minimumHeight: isMobile ? 0 : 680
+    minimumWidth: isMobile ? 0 : 400
     visible: true
 
     width: isMobile ? Screen.width : designWidth

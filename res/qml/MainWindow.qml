@@ -390,15 +390,15 @@ Item {
             }
             Item {
                 SplitView.fillHeight: library.active
-                SplitView.maximumHeight: library.active ? undefined : mixer.height
-                SplitView.minimumHeight: mixer.height
+                SplitView.maximumHeight: library.active ? undefined : (root.maximizeLibrary ? deck1.height + deck2.height : deck1.height + mixer.height + deck2.height)
+                SplitView.minimumHeight: root.maximizeLibrary ? deck1.height + deck2.height : deck1.height + mixer.height + deck2.height
 
                 Deck {
                     id: deck1
 
                     editMode: root.editDeck
                     group: "[Channel1]"
-                    height: root.maximizeLibrary ? 80 : root.show4decks ? mixer.height / 2 : mixer.height
+                    height: root.maximizeLibrary ? 80 : 220
                     minimized: root.maximizeLibrary
 
                     Behavior on height {
@@ -410,16 +410,6 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.right: parent.horizontalCenter
-                                target: deck1
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
@@ -427,7 +417,7 @@ Item {
 
                     anchors {
                         left: parent.left
-                        right: mixer.left
+                        right: parent.right
                         top: parent.top
                     }
                 }
@@ -435,7 +425,7 @@ Item {
                     id: mixer
 
                     anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
+                    anchors.top: deck1.bottom
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
                     show4decks: root.show4decks
                     visible: !root.maximizeLibrary
@@ -449,69 +439,6 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.focusedDeck === deck1 && root.width < 1400 && !root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.right
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck1
-                                width: root.width - (mixer.width / 2)
-                            }
-                        },
-                        State {
-                            when: root.focusedDeck === deck2 && root.width < 1400 && !root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.left
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck2
-                                width: root.width - (mixer.width / 2)
-                            }
-                        },
-                        State {
-                            when: (!root.focusedDeck || root.width > 1400) && !root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck1
-                                width: (root.width - mixer.width) / 2
-                            }
-                            PropertyChanges {
-                                target: deck2
-                                width: (root.width - mixer.width) / 2
-                            }
-                        },
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck1
-                                width: root.width / 2
-                            }
-                            PropertyChanges {
-                                target: deck2
-                                width: root.width / 2
-                            }
-                        }
-                    ]
-                    transitions: Transition {
-                        AnchorAnimation {
-                            duration: 200
-                        }
-                    }
                     FadeBehavior on visible {
                         fadeTarget: mixer
                     }
@@ -521,7 +448,7 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel2]"
-                    height: root.maximizeLibrary ? 80 : root.show4decks ? mixer.height / 2 : mixer.height
+                    height: root.maximizeLibrary ? 80 : 220
                     minimized: root.maximizeLibrary
 
                     Behavior on height {
@@ -533,25 +460,15 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.left: parent.horizontalCenter
-                                target: deck2
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
                     }
 
                     anchors {
-                        left: mixer.right
+                        left: parent.left
                         right: parent.right
-                        top: parent.top
+                        top: root.maximizeLibrary ? deck1.bottom : mixer.bottom
                     }
                 }
                 Loader {
