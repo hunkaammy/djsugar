@@ -105,29 +105,6 @@ Popup {
 
                 Item { Layout.fillWidth: true }
 
-                // Source Tabs
-                Skin.Button {
-                    Layout.preferredHeight: 30
-                    Layout.preferredWidth: 110
-                    activeColor: "#00e5ff"
-                    normalColor: root.activeTab === 0 ? "#00e5ff" : "#90a4ae"
-                    font.bold: true
-                    font.pixelSize: 10
-                    text: qsTr("LOCAL MUSIC")
-                    onClicked: root.activeTab = 0
-                }
-
-                Skin.Button {
-                    Layout.preferredHeight: 30
-                    Layout.preferredWidth: 120
-                    activeColor: "#00ffff"
-                    normalColor: root.activeTab === 1 ? "#00ffff" : "#80deea"
-                    font.bold: true
-                    font.pixelSize: 10
-                    text: qsTr("STREAMING HUB")
-                    onClicked: root.activeTab = 1
-                }
-
                 // Close Button
                 Skin.Button {
                     Layout.preferredHeight: 30
@@ -200,6 +177,52 @@ Popup {
                 anchors.fill: parent
                 targetDeck: root.targetDeck
                 visible: root.activeTab === 1
+            }
+        }
+
+        // ================= BOTTOM NAVIGATION BAR =================
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 54
+            color: "#11161f"
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: 1
+                color: "#222b3a"
+            }
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 12
+                anchors.topMargin: 6
+                anchors.bottomMargin: 6
+                spacing: 12
+
+                Skin.Button {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    activeColor: "#00e5ff"
+                    normalColor: root.activeTab === 0 ? "#00e5ff" : "#90a4ae"
+                    font.bold: true
+                    font.pixelSize: 12
+                    text: qsTr("LOCAL MUSIC")
+                    onClicked: root.activeTab = 0
+                }
+
+                Skin.Button {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    activeColor: "#00ffff"
+                    normalColor: root.activeTab === 1 ? "#00ffff" : "#80deea"
+                    font.bold: true
+                    font.pixelSize: 12
+                    text: qsTr("STREAMING HUB")
+                    onClicked: root.activeTab = 1
+                }
             }
         }
     }
