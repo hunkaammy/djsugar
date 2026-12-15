@@ -603,7 +603,7 @@ Item {
                 id: lowerSection
 
                 SplitView.fillHeight: root.viewMode !== 3
-                SplitView.minimumHeight: (root.viewMode === 1 && !root.maximizeLibrary) ? mixer.height : 60
+                SplitView.minimumHeight: (root.viewMode === 1 && !root.maximizeLibrary) ? (deck1.height + mixer.height + deck2.height) : 60
                 visible: root.viewMode !== 3
 
                 Deck {
@@ -611,7 +611,7 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel1]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : root.show4decks ? mixer.height / 2 : mixer.height
+                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : 200
                     minimized: root.viewMode === 2 || root.maximizeLibrary
                     visible: root.viewMode === 1 || root.viewMode === 2
 
@@ -624,16 +624,6 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.right: parent.horizontalCenter
-                                target: deck1
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
@@ -641,7 +631,7 @@ Item {
 
                     anchors {
                         left: parent.left
-                        right: mixer.left
+                        right: parent.right
                         top: parent.top
                     }
                 }
@@ -649,7 +639,7 @@ Item {
                     id: mixer
 
                     anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: parent.top
+                    anchors.top: deck1.bottom
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
                     height: implicitHeight
                     show4decks: root.show4decks
@@ -665,37 +655,6 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: (!root.focusedDeck || root.width > 1400) && !root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                        },
-                        State {
-                            when: root.maximizeLibrary || root.viewMode === 2
-
-                            AnchorChanges {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                target: mixer
-                            }
-                            PropertyChanges {
-                                target: deck1
-                                width: root.width / 2
-                            }
-                            PropertyChanges {
-                                target: deck2
-                                width: root.width / 2
-                            }
-                        }
-                    ]
-                    transitions: Transition {
-                        AnchorAnimation {
-                            duration: 200
-                        }
-                    }
                     FadeBehavior on visible {
                         fadeTarget: mixer
                     }
@@ -705,7 +664,7 @@ Item {
 
                     editMode: root.editDeck
                     group: "[Channel2]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : root.show4decks ? mixer.height / 2 : mixer.height
+                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : 200
                     minimized: root.viewMode === 2 || root.maximizeLibrary
                     visible: root.viewMode === 1 || root.viewMode === 2
 
@@ -718,25 +677,15 @@ Item {
                             spring: 2
                         }
                     }
-                    states: [
-                        State {
-                            when: root.maximizeLibrary
-
-                            AnchorChanges {
-                                anchors.left: parent.horizontalCenter
-                                target: deck2
-                            }
-                        }
-                    ]
 
                     onToggleFocus: {
                         root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
                     }
 
                     anchors {
-                        left: mixer.right
+                        left: parent.left
                         right: parent.right
-                        top: parent.top
+                        top: mixer.visible ? mixer.bottom : deck1.bottom
                     }
                 }
                 Loader {
