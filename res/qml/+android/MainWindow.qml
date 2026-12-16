@@ -603,89 +603,158 @@ Item {
                 id: lowerSection
 
                 SplitView.fillHeight: root.viewMode !== 3
-                SplitView.minimumHeight: (root.viewMode === 1 && !root.maximizeLibrary) ? (deck1.height + mixer.height + deck2.height) : 60
+                SplitView.minimumHeight: 260
                 visible: root.viewMode !== 3
 
-                Deck {
-                    id: deck1
-
-                    editMode: root.editDeck
-                    group: "[Channel1]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : 200
-                    minimized: root.viewMode === 2 || root.maximizeLibrary
-                    visible: root.viewMode === 1 || root.viewMode === 2
-
-                    Behavior on height {
-                        SpringAnimation {
-                            id: deck1HeightAnimation
-
-                            damping: 0.2
-                            duration: 500
-                            spring: 2
-                        }
-                    }
-
-                    onToggleFocus: {
-                        root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
-                    }
+                Row {
+                    id: sideBySideDecks
 
                     anchors {
                         left: parent.left
                         right: parent.right
                         top: parent.top
+                        bottom: crossfaderBar.top
+                    }
+
+                    Deck {
+                        id: deck1
+
+                        editMode: root.editDeck
+                        group: "[Channel1]"
+                        width: parent.width / 2
+                        height: parent.height
+                        minimized: root.viewMode === 2 || root.maximizeLibrary
+                        visible: root.viewMode === 1 || root.viewMode === 2
+
+                        onToggleFocus: {
+                            root.focusedDeck = (root.focusedDeck === deck1) ? null : deck1;
+                        }
+                    }
+                    Deck {
+                        id: deck2
+
+                        editMode: root.editDeck
+                        group: "[Channel2]"
+                        width: parent.width / 2
+                        height: parent.height
+                        minimized: root.viewMode === 2 || root.maximizeLibrary
+                        visible: root.viewMode === 1 || root.viewMode === 2
+
+                        onToggleFocus: {
+                            root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
+                        }
                     }
                 }
                 Mixer {
                     id: mixer
 
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.top: deck1.bottom
+                    visible: false
                     groups: [deck1.group, deck2.group, deck3.group, deck4.group]
-                    height: implicitHeight
                     show4decks: root.show4decks
-                    visible: root.viewMode === 1 && !root.maximizeLibrary
-                    width: implicitWidth
-
-                    Behavior on height {
-                        SpringAnimation {
-                            id: mixerHeightAnimation
-
-                            damping: 0.2
-                            duration: 500
-                            spring: 2
-                        }
-                    }
-                    FadeBehavior on visible {
-                        fadeTarget: mixer
-                    }
                 }
-                Deck {
-                    id: deck2
-
-                    editMode: root.editDeck
-                    group: "[Channel2]"
-                    height: (root.viewMode === 2 || root.maximizeLibrary) ? 70 : 200
-                    minimized: root.viewMode === 2 || root.maximizeLibrary
-                    visible: root.viewMode === 1 || root.viewMode === 2
-
-                    Behavior on height {
-                        SpringAnimation {
-                            id: deck2HeightAnimation
-
-                            damping: 0.2
-                            duration: 500
-                            spring: 2
-                        }
-                    }
-
-                    onToggleFocus: {
-                        root.focusedDeck = (root.focusedDeck === deck2) ? null : deck2;
-                    }
+                Skin.CrossfaderRow {
+                    id: crossfaderBar
 
                     anchors {
                         left: parent.left
                         right: parent.right
-                        top: mixer.visible ? mixer.bottom : deck1.bottom
+                        bottom: mobileBottomNav.top
+                        leftMargin: 12
+                        rightMargin: 12
+                        bottomMargin: 6
+                    }
+                    height: 44
+                }
+                Rectangle {
+                    id: mobileBottomNav
+
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        bottom: parent.bottom
+                    }
+                    height: 52
+                    color: Theme.darkGray2
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 6
+                        spacing: 10
+
+                        Skin.Button {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            activeColor: Theme.accentColor
+                            normalColor: !fullLibraryModal.opened ? Theme.accentColor : Theme.white
+                            font.bold: true
+                            font.pixelSize: 13
+                            text: qsTr("DJ")
+                            onClicked: fullLibraryModal.close()
+                        }
+                        Skin.Button {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            activeColor: Theme.accentColor
+                            normalColor: fullLibraryModal.opened ? Theme.accentColor : Theme.white
+                            font.bold: true
+                            font.pixelSize: 13
+                            text: qsTr("LIBRARY")
+                            onClicked: fullLibraryModal.open()
+                        }
+                    }
+                }
+                Popup {
+                    id: fullLibraryModal
+
+                    parent: Overlay.overlay
+                    anchors.centerIn: parent
+                    width: Overlay.overlay ? Overlay.overlay.width : root.width
+                    height: Overlay.overlay ? Overlay.overlay.height : root.height
+                    modal: true
+                    padding: 0
+                    closePolicy: Popup.CloseOnEscape
+
+                    background: Rectangle {
+                        color: Theme.backgroundColor
+                    }
+
+                    contentItem: ColumnLayout {
+                        spacing: 0
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 46
+                            color: Theme.darkGray2
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 12
+                                anchors.rightMargin: 12
+
+                                Text {
+                                    Layout.fillWidth: true
+                                    color: Theme.white
+                                    font.bold: true
+                                    font.pixelSize: 15
+                                    text: qsTr("LIBRARY")
+                                }
+                                Skin.Button {
+                                    Layout.preferredWidth: 80
+                                    Layout.preferredHeight: 32
+                                    activeColor: "#ff5252"
+                                    normalColor: Theme.white
+                                    font.bold: true
+                                    font.pixelSize: 11
+                                    text: qsTr("CLOSE")
+                                    onClicked: fullLibraryModal.close()
+                                }
+                            }
+                        }
+
+                        Skin.Library {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                        }
                     }
                 }
                 Loader {
