@@ -655,6 +655,7 @@ Item {
                 Skin.CrossfaderRow {
                     id: crossfaderBar
 
+                    crossfaderWidth: Math.min(240, width * 0.6)
                     anchors {
                         left: parent.left
                         right: parent.right
