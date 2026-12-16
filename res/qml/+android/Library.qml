@@ -361,6 +361,47 @@ Item {
         }
     }
 
+    // Bottom Navigation Bar for Local Music & Streaming Hub
+    Rectangle {
+        id: bottomNavBar
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 46
+        color: Theme.darkGray2
+        z: 10
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 4
+            spacing: 8
+
+            Skin.Button {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                activeColor: Theme.libraryLocalTabColor
+                backgroundColor: root.librarySourceMode === 0 ? Theme.libraryLocalTabBackground : Theme.librarySourceTabBackground
+                normalColor: root.librarySourceMode === 0 ? Theme.libraryLocalTabColor : Theme.librarySourceTabText
+                font.bold: true
+                font.pixelSize: 12
+                text: qsTr("LOCAL MUSIC")
+                onClicked: root.librarySourceMode = 0
+            }
+
+            Skin.Button {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                activeColor: Theme.libraryStreamingTabColor
+                backgroundColor: root.librarySourceMode === 1 ? Theme.libraryStreamingTabBackground : Theme.librarySourceTabBackground
+                normalColor: root.librarySourceMode === 1 ? Theme.libraryStreamingTabColor : Theme.librarySourceTabText
+                font.bold: true
+                font.pixelSize: 12
+                text: qsTr("STREAMING HUB")
+                onClicked: root.librarySourceMode = 1
+            }
+        }
+    }
+
     Popup {
         id: storageAccessPopup
 

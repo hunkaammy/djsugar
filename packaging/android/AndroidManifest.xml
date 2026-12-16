@@ -92,7 +92,7 @@
             android:name="org.mixxx.MainActivity"
             android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
             android:launchMode="singleTop"
-            android:screenOrientation="sensorLandscape"
+            android:screenOrientation="portrait"
             android:resizeableActivity="true"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
